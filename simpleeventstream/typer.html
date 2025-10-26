@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Real-time response:</h1>
+    <p id="resp"></p>
+</body>
+
+<script>
+    var sse = new EventSource("http://localhost:8080/events");
+    var resp = document.getElementById("resp");
+
+    sse.onmessage = function (event) {
+        resp.innerHTML += event.data + " ";
+    };
+
+    sse.onerror = function (e) {
+        setTimeout(() => (resp.innterHtML += ""), 1000);
+    };
+</script>
+
+</html>
